@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Image Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      color: #333;
+    }
+    .filters {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .filters button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      background: #333;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .filters button:hover {
+      background: #555;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 160px; /* fixed height for uniform size */
+      object-fit: cover; /* crop nicely */
+      border-radius: 8px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      cursor: pointer;
+      display: none; /* hidden until active */
+    }
+    .gallery img.active {
+      display: block;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      filter: brightness(90%);
+    }
+  </style>
+</head>
+<body>
+
+<h1>My Professional Image Gallery</h1>
+
+<div class="filters">
+  <button onclick="showCategory('all')">All</button>
+  <button onclick="showCategory('nature')">Nature</button>
+  <button onclick="showCategory('city')">City</button>
+  <button onclick="showCategory('beach')">Beach</button>
+  <button onclick="showCategory('mountains')">Mountains</button>
+</div>
+
+<div class="gallery">
+  <!-- Nature (4 photos) -->
+  <img src="https://natureconservancy-h.assetsadobe.com/is/image/content/dam/tnc/nature/en/photos/z/u/Zugpsitze_mountain.jpg?crop=0%2C214%2C3008%2C1579&wid=1200&hei=630&scl=2.506666666666667" alt="Nature" class="nature active">
+  <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Lake" class="nature active">
+    <img src="https://images.pexels.com/photos/237266/pexels-photo-237266.jpeg" alt="River" class="nature active">
+  <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" alt="River" class="nature active">
+
+  <!-- City (4 photos) -->
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZm5_ZTXMvyTI9NM_Kh4Tr16Ez2jmXzXwe_A&s" alt="City" class="city active">
+  <img src="https://assets.architecturaldigest.in/photos/652054fa4da8e1b642cffec3/16:9/w_1616,h_909,c_limit/Untitled%20design%20(30).png" alt="Sunset City" class="city active">
+  <img src="https://i.guim.co.uk/img/media/11dd52a4b050c975e3c77282958865300bd2191d/0_113_5616_3370/master/5616.jpg?width=445&dpr=1&s=none&crop=none" alt="City Lights" class="city active">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiTWmkVdOgtBqSHaupzzMxJlv-W-fF2GOBmw&s" alt="Skyscraper" class="city active">
+  
+
+  <!-- Beach (4 photos) -->
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFYhJXaRlsbLeFyErVNGMhL5KKc8Womdk67g&s" alt="Beach" class="beach active">
+  <img src="https://static.toiimg.com/photo/msid-106636383,width-96,height-65.cms" alt="Ocean" class="beach active">
+  <img src="https://hips.hearstapps.com/hbz.h-cdn.co/assets/16/17/navagio-beach-greece.jpg?crop=1.0xw:1xh;center,top" alt="Desert Beach" class="beach active">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw6OEWj8gzAcu_WaXRhLXJ_FmLN_Qy3ujgdQ&s" alt="Palm Beach" class="beach active">
+
+  <!-- Mountains (4 photos) -->
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp3DCMaAmbMlMN1Gg62AMvLh1lB815BgW1jg&s" alt="Mountains" class="mountains active">
+  <img src="https://cdn.duvine.com/wp-content/uploads/2015/11/17101737/Blog-Gallery_French-Alps_FOR-WEB.jpg" alt="Snow Mountains" class="mountains active">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1_DO0jQ_sLFzW6oCkJnhCAe3NnTt_wlV_QQ&s" alt="Sunset Mountains" class="mountains active">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP6h7WCmVE4u7Mvr7JphmAWKImb__2mJNc3A&s" alt="Rocky Mountains" class="mountains active">
+</div>
+
+<script>
+  function showCategory(category) {
+    const images = document.querySelectorAll('.gallery img');
+    images.forEach(img => {
+      img.classList.remove('active');
+      if (category === 'all' || img.classList.contains(category)) {
+        img.classList.add('active');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
